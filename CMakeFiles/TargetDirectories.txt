@@ -1,0 +1,4 @@
+/home/sageeth/CIS452/pagePolicyCodingAssignment/CMakeFiles/vmtrace.dir
+/home/sageeth/CIS452/pagePolicyCodingAssignment/CMakeFiles/short-loop.dir
+/home/sageeth/CIS452/pagePolicyCodingAssignment/CMakeFiles/edit_cache.dir
+/home/sageeth/CIS452/pagePolicyCodingAssignment/CMakeFiles/rebuild_cache.dir
