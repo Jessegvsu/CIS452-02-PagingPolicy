@@ -4,54 +4,52 @@
 #include <sys/wait.h>
 #include <sys/errno.h>
 #include <linux/ptrace.h>
-
+#include <sys/user.h>
 int main(int argc, char* argv[]) {
+    long page_size = sysconf(_SC_PAGE_SIZE);
+    unsigned long long page_num;
     pid_t ch_pid = fork();
     if (ch_pid == 0) {
         // Tell parent to trace this process
         ptrace(static_cast<__ptrace_request>(PTRACE_TRACEME), getpid(), nullptr, nullptr);
-        raise(SIGSTOP); // stop myself so the parent can start tracing
-        char *args[] = {(char *) "ls", (char *) "-l", nullptr};
+        //raise(SIGSTOP); // stop myself so the parent can start tracing
+	char code[] = "./short-loop";
+        char *args[] = {code, NULL};
         execvp(args[0], args);
+	perror("execvp");
+	_exit(1);
     } else {
-        ptrace_syscall_info sc_info;
+        struct user_regs_struct regs;
         // Wait for the child to stop before starting to trace its system calls
         wait(nullptr);
         perror("After first wait in parent");
         ptrace((__ptrace_request) PTRACE_SETOPTIONS, ch_pid, nullptr, PTRACE_O_TRACESYSGOOD);
         perror("After PTRACE_SETOPTIONS");
         // Start tracing at the (first) system call of the child process
-        ptrace((__ptrace_request) PTRACE_SYSCALL, ch_pid, nullptr, nullptr);
-        perror("After PTRACE_SYSCALL");
+        //ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
+        //perror("After PTRACE_SINGLESTEP");
         while(true) {
+            
+            // Get information about the current system call
+	        //ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
+            //perror("After PTRACE_SINGLESTEP");
+            if((ptrace((__ptrace_request) PTRACE_GETREGS, ch_pid, nullptr, &regs)) == -1) {
+                
+                if (errno != ESRCH)
+                    perror("After GETREGS");
+                break;
+            }
+		    printf("RIP = %llx\n", regs.rip);
+            page_num = regs.rip / page_size;
+            printf("page_num = %llx\n", page_num);
+            
+            // Continue tracing to the next system call of the child process
+            ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
+
             pid_t who = wait(nullptr);
             if (errno)
                 perror("After parent wait in loop");
             if (who == -1 || errno) break;
-            // Get information about the current system call
-            ptrace((__ptrace_request) PTRACE_GET_SYSCALL_INFO, ch_pid, sizeof(sc_info), &sc_info);
-            if (errno)
-                perror("After GET_SYSCALL_INFO");
-            switch(sc_info.op) {
-                case PTRACE_SYSCALL_INFO_ENTRY:
-                    // This point is reached when the child is about to start a system call
-                    std::printf("System call ID:%lld ", sc_info.entry.nr);
-                    break;
-                case PTRACE_SYSCALL_INFO_EXIT:
-                    // This point is reached when the child has completed the system call
-                    if (!sc_info.exit.is_error)
-                        std::printf("==> %llx\n", sc_info.exit.rval);
-                    else
-                        std::printf("==> ERROR\n");
-                    break;
-                case PTRACE_SYSCALL_INFO_NONE:
-                    std::printf("None of options???\n");
-                    break;
-                default:
-                    std::printf("Unknown action ?????\n");
-            }
-            // Continue tracing to the next system call of the child process
-            ptrace((__ptrace_request) PTRACE_SYSCALL, ch_pid, nullptr, nullptr);
         }
         std::cout << "From Parent" << std::endl;
     }
