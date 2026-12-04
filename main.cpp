@@ -8,6 +8,34 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <vector>
+
+class pageTable {
+    using namespace std;
+
+    public:
+    int max_num_pages;
+    int page_policy;
+    vector<unsigned long long> table;
+    int checkTable(unsigned long long mem_address) {
+        //checks if exists or not in table, 
+        ////if so pagefault and calls either add or kick method
+        //////then return 0 (or change some value to dictate page fault)
+        ////else
+        //////then return 1
+    }
+
+    private:
+    void addToPageTable(unsigned long long mem_address) {
+        //add to page table
+    }
+    void kickFromTable(unsigned long long mem_address) {
+        //kick out page from table using page replacement policy
+    }
+
+
+};
+
 int main(int argc, char* argv[]) {
     long page_size = sysconf(_SC_PAGE_SIZE);
     unsigned long long page_num;
@@ -18,8 +46,8 @@ int main(int argc, char* argv[]) {
     int pp;
     int np;
     int v = 0;
-    int q =0;
-    int i =1;
+    int q = 0;
+    int i = 1;
     int command;
     while (i < argc) {
         if (strcmp(argv[i], "-p") == 0) {

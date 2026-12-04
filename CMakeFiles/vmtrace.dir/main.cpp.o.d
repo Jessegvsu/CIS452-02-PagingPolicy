@@ -190,4 +190,8 @@ CMakeFiles/vmtrace.dir/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/asm/ptrace-abi.h \
  /usr/include/x86_64-linux-gnu/asm/processor-flags.h \
  /usr/include/linux/const.h /usr/include/x86_64-linux-gnu/sys/user.h \
- /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h
+ /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h \
+ /usr/include/c++/13/vector /usr/include/c++/13/bits/stl_uninitialized.h \
+ /usr/include/c++/13/bits/stl_vector.h \
+ /usr/include/c++/13/bits/stl_bvector.h \
+ /usr/include/c++/13/bits/vector.tcc
