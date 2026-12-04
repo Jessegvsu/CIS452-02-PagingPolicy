@@ -5,17 +5,61 @@
 #include <sys/errno.h>
 #include <linux/ptrace.h>
 #include <sys/user.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
 int main(int argc, char* argv[]) {
     long page_size = sysconf(_SC_PAGE_SIZE);
     unsigned long long page_num;
+    if (argc < 2) {
+        printf("Invalid input\n");
+        return 1;
+    }
+    int pp;
+    int np;
+    int v = 0;
+    int q =0;
+    int i =1;
+    int command;
+    while (i < argc) {
+        if (strcmp(argv[i], "-p") == 0) {
+            if (strcmp(argv[i + 1], "fifo") == 0) {
+                pp = 0;
+            }
+            if (strcmp(argv[i + 1], "lru") == 0) {
+                pp = 1;
+            }
+            if (strcmp(argv[i + 1], "clock") == 0) {
+                pp = 2;
+            }
+            if (strcmp(argv[i + 1], "lfu") == 0) {
+                pp = 3;
+            }
+            i += 2;
+        }
+        if (strcmp(argv[i], "-n") == 0) {
+            np = atoi(argv[i + 1]);
+            i += 2;
+        }
+        if (strcmp(argv[i], "-v") == 0) {
+            v = 1;
+            i += 1;
+        }
+        if (strcmp(argv[i], "-q") == 0) {
+            q = 1;
+            i += 1;
+        }
+        else {
+            command = i;
+            break;
+        }
+    }
+    printf("pp = %d, np = %d\n", pp, np);
     pid_t ch_pid = fork();
     if (ch_pid == 0) {
         // Tell parent to trace this process
         ptrace(static_cast<__ptrace_request>(PTRACE_TRACEME), getpid(), nullptr, nullptr);
-        //raise(SIGSTOP); // stop myself so the parent can start tracing
-	char code[] = "./short-loop";
-        char *args[] = {code, NULL};
-        execvp(args[0], args);
+        execvp(argv[command], &argv[command]);
 	perror("execvp");
 	_exit(1);
     } else {
@@ -25,14 +69,10 @@ int main(int argc, char* argv[]) {
         perror("After first wait in parent");
         ptrace((__ptrace_request) PTRACE_SETOPTIONS, ch_pid, nullptr, PTRACE_O_TRACESYSGOOD);
         perror("After PTRACE_SETOPTIONS");
-        // Start tracing at the (first) system call of the child process
-        //ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
-        //perror("After PTRACE_SINGLESTEP");
+        
         while(true) {
             
-            // Get information about the current system call
-	        //ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
-            //perror("After PTRACE_SINGLESTEP");
+            
             if((ptrace((__ptrace_request) PTRACE_GETREGS, ch_pid, nullptr, &regs)) == -1) {
                 
                 if (errno != ESRCH)

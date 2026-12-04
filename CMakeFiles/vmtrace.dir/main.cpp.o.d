@@ -189,4 +189,5 @@ CMakeFiles/vmtrace.dir/main.cpp.o: \
  /usr/include/x86_64-linux-gnu/asm/ptrace.h \
  /usr/include/x86_64-linux-gnu/asm/ptrace-abi.h \
  /usr/include/x86_64-linux-gnu/asm/processor-flags.h \
- /usr/include/linux/const.h /usr/include/x86_64-linux-gnu/sys/user.h
+ /usr/include/linux/const.h /usr/include/x86_64-linux-gnu/sys/user.h \
+ /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h

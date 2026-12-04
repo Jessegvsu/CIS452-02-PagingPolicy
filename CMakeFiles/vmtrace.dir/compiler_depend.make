@@ -66,6 +66,7 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
   /usr/include/c++/13/clocale \
   /usr/include/c++/13/cstdio \
   /usr/include/c++/13/cstdlib \
+  /usr/include/c++/13/cstring \
   /usr/include/c++/13/cwchar \
   /usr/include/c++/13/cwctype \
   /usr/include/c++/13/debug/assertions.h \
@@ -108,6 +109,8 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
   /usr/include/stdc-predef.h \
   /usr/include/stdio.h \
   /usr/include/stdlib.h \
+  /usr/include/string.h \
+  /usr/include/strings.h \
   /usr/include/time.h \
   /usr/include/unistd.h \
   /usr/include/wchar.h \
@@ -312,8 +315,6 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
 
 /usr/include/x86_64-linux-gnu/bits/time.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
@@ -533,9 +534,17 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/string:
 
+/usr/include/x86_64-linux-gnu/bits/endianness.h:
+
+/usr/include/c++/13/bits/basic_string.h:
+
 /usr/include/asm-generic/posix_types.h:
 
 /usr/include/stdc-predef.h:
+
+/usr/include/x86_64-linux-gnu/bits/environments.h:
+
+/usr/include/c++/13/bits/invoke.h:
 
 /usr/include/c++/13/bits/stl_function.h:
 
@@ -560,6 +569,8 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 /usr/include/c++/13/cstdio:
 
 /usr/include/c++/13/cstdlib:
+
+/usr/include/c++/13/cstring:
 
 /usr/include/c++/13/debug/assertions.h:
 
@@ -633,11 +644,25 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/signal.h:
 
-/usr/include/c++/13/bits/invoke.h:
-
-/usr/include/x86_64-linux-gnu/bits/environments.h:
-
 /usr/include/stdlib.h:
+
+/usr/include/string.h:
+
+/usr/include/x86_64-linux-gnu/gnu/stubs.h:
+
+main.cpp:
+
+/usr/include/x86_64-linux-gnu/bits/endian.h:
+
+/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+/usr/include/strings.h:
+
+/usr/include/x86_64-linux-gnu/bits/errno.h:
+
+/usr/include/c++/13/exception:
+
+/usr/include/wctype.h:
 
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
@@ -676,19 +701,3 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 /usr/include/c++/13/ostream:
 
 /usr/include/x86_64-linux-gnu/bits/confname.h:
-
-/usr/include/x86_64-linux-gnu/gnu/stubs.h:
-
-main.cpp:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
-
-/usr/include/c++/13/bits/basic_string.h:
-
-/usr/include/x86_64-linux-gnu/bits/endianness.h:
-
-/usr/include/c++/13/exception:
-
-/usr/include/wctype.h:
-
-/usr/include/x86_64-linux-gnu/bits/errno.h:
