@@ -9,34 +9,96 @@
 #include <cstdlib>
 #include <cstring>
 #include <vector>
+#include <queue>
+using namespace std;
+class fifoPolicy {
+    
+    public:
+
+    queue<unsigned long long> faults;
+
+    void handler(vector<unsigned long long>& table, unsigned long long page_num, int np, int mode) {
+        unsigned long long popped;
+        faults.push(page_num);
+        switch (mode) {
+            case 0:// add
+                for (int i = 0; i < np; i++) {
+                    if (table[i] == 0) {
+                        table[i] = page_num;
+                        break;
+                    }
+                }
+                //table.push_back(page_num);
+                break;
+            case 1: //kick  
+            popped = faults.front();
+            faults.pop();
+                for (int i = 0; i < np; i++) {
+                    if (table[i] == popped) {
+                        table[i] = page_num;
+                        break;
+                    }
+                }
+                break;    
+        }
+    }
+};
 
 class pageTable {
-    using namespace std;
+    fifoPolicy fifo;
 
     public:
-    int max_num_pages;
-    int page_policy;
+    
     vector<unsigned long long> table;
-    int checkTable(unsigned long long mem_address) {
-        //checks if exists or not in table, 
-        ////if so pagefault and calls either add or kick method
-        //////then return 0 (or change some value to dictate page fault)
-        ////else
-        //////then return 1
+
+    void initializeTable(int np) {
+        table.resize(np);
+    }
+    int checkTable(unsigned long long page_num, int np, int pp) {
+        
+        //checks if exists or not in table,
+        for (int i = 0; i < np; i++) {
+            if (table[i] == page_num) {
+                printf("Hit with page num %llx\n", page_num);
+                return 1;
+            }
+            else if (table[i] == 0) {
+                
+                faultHandler(page_num, np, pp, 0);
+                printf("Page Fault, table NOT full, adding to table\n");
+                return 0;
+            }
+        }
+        
+        faultHandler(page_num, np, pp, 1);
+        printf("Page Fault, table full, kicking page from table\n");
+        return 0;
     }
 
     private:
-    void addToPageTable(unsigned long long mem_address) {
-        //add to page table
+    void faultHandler(unsigned long long page_num, int np, int pp, int mode) {
+        //mode 0:add, 1:kick
+        switch (pp) {
+            case 0: //fifo
+                fifo.handler(table, page_num, np, mode);
+                break;
+            case 1: //lru
+                //call class
+                break;
+            case 2: //clock
+                //call class
+                break;
+            case 3: //lfu
+                //call class
+                break;
+        }
     }
-    void kickFromTable(unsigned long long mem_address) {
-        //kick out page from table using page replacement policy
-    }
-
-
 };
 
+
+
 int main(int argc, char* argv[]) {
+    pageTable pageTable;
     long page_size = sysconf(_SC_PAGE_SIZE);
     unsigned long long page_num;
     if (argc < 2) {
@@ -82,6 +144,8 @@ int main(int argc, char* argv[]) {
             break;
         }
     }
+    pageTable.initializeTable(np); //creates page table of size np.
+
     printf("pp = %d, np = %d\n", pp, np);
     pid_t ch_pid = fork();
     if (ch_pid == 0) {
@@ -110,7 +174,7 @@ int main(int argc, char* argv[]) {
 		    printf("RIP = %llx\n", regs.rip);
             page_num = regs.rip / page_size;
             printf("page_num = %llx\n", page_num);
-            
+            pageTable.checkTable(page_num, np, pp);
             // Continue tracing to the next system call of the child process
             ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
 

@@ -23,6 +23,7 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
   /usr/include/c++/13/bits/cpp_type_traits.h \
   /usr/include/c++/13/bits/cxxabi_forced.h \
   /usr/include/c++/13/bits/cxxabi_init_exception.h \
+  /usr/include/c++/13/bits/deque.tcc \
   /usr/include/c++/13/bits/exception.h \
   /usr/include/c++/13/bits/exception_defines.h \
   /usr/include/c++/13/bits/exception_ptr.h \
@@ -51,16 +52,24 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
   /usr/include/c++/13/bits/requires_hosted.h \
   /usr/include/c++/13/bits/std_abs.h \
   /usr/include/c++/13/bits/stl_algobase.h \
+  /usr/include/c++/13/bits/stl_bvector.h \
   /usr/include/c++/13/bits/stl_construct.h \
+  /usr/include/c++/13/bits/stl_deque.h \
   /usr/include/c++/13/bits/stl_function.h \
+  /usr/include/c++/13/bits/stl_heap.h \
   /usr/include/c++/13/bits/stl_iterator.h \
   /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/13/bits/stl_iterator_base_types.h \
   /usr/include/c++/13/bits/stl_pair.h \
+  /usr/include/c++/13/bits/stl_queue.h \
+  /usr/include/c++/13/bits/stl_uninitialized.h \
+  /usr/include/c++/13/bits/stl_vector.h \
   /usr/include/c++/13/bits/streambuf.tcc \
   /usr/include/c++/13/bits/streambuf_iterator.h \
   /usr/include/c++/13/bits/stringfwd.h \
+  /usr/include/c++/13/bits/uses_allocator.h \
   /usr/include/c++/13/bits/utility.h \
+  /usr/include/c++/13/bits/vector.tcc \
   /usr/include/c++/13/cctype \
   /usr/include/c++/13/cerrno \
   /usr/include/c++/13/clocale \
@@ -71,6 +80,7 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
   /usr/include/c++/13/cwctype \
   /usr/include/c++/13/debug/assertions.h \
   /usr/include/c++/13/debug/debug.h \
+  /usr/include/c++/13/deque \
   /usr/include/c++/13/exception \
   /usr/include/c++/13/ext/alloc_traits.h \
   /usr/include/c++/13/ext/atomicity.h \
@@ -84,12 +94,14 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
   /usr/include/c++/13/istream \
   /usr/include/c++/13/new \
   /usr/include/c++/13/ostream \
+  /usr/include/c++/13/queue \
   /usr/include/c++/13/stdexcept \
   /usr/include/c++/13/streambuf \
   /usr/include/c++/13/string \
   /usr/include/c++/13/system_error \
   /usr/include/c++/13/type_traits \
   /usr/include/c++/13/typeinfo \
+  /usr/include/c++/13/vector \
   /usr/include/ctype.h \
   /usr/include/endian.h \
   /usr/include/errno.h \
@@ -356,11 +368,37 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/x86_64-linux-gnu/bits/floatn.h:
 
-/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
+/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
 
-/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
+/usr/include/x86_64-linux-gnu/bits/siginfo-consts-arch.h:
+
+/usr/include/x86_64-linux-gnu/bits/byteswap.h:
+
+/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
+
+/usr/include/x86_64-linux-gnu/asm/types.h:
+
+/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
+
+/usr/include/x86_64-linux-gnu/asm/ptrace.h:
+
+/usr/include/x86_64-linux-gnu/asm/ptrace-abi.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
+
+/usr/include/x86_64-linux-gnu/asm/processor-flags.h:
+
+/usr/include/x86_64-linux-gnu/asm/posix_types.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
+
+/usr/include/x86_64-linux-gnu/asm/errno.h:
 
 /usr/include/c++/13/bits/stl_construct.h:
+
+/usr/include/linux/types.h:
 
 /usr/include/c++/13/bits/stl_algobase.h:
 
@@ -372,21 +410,25 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/stdexcept:
 
-/usr/include/c++/13/bits/std_abs.h:
+/usr/include/c++/13/bits/stl_deque.h:
 
-/usr/include/c++/13/bits/postypes.h:
+/usr/include/features.h:
 
 /usr/include/x86_64-linux-gnu/sys/ptrace.h:
 
 /usr/include/c++/13/bits/ostream_insert.h:
 
-/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+/usr/include/c++/13/bits/requires_hosted.h:
+
+/usr/include/c++/13/bits/locale_facets.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/types/sig_atomic_t.h:
 
 /usr/include/c++/13/bits/locale_classes.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/signal_ext.h:
+
+/usr/include/c++/13/bits/stl_bvector.h:
 
 /usr/include/c++/13/bits/allocator.h:
 
@@ -404,19 +446,11 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/bits/ios_base.h:
 
-/usr/include/c++/13/bits/locale_facets.tcc:
-
-/usr/include/c++/13/bits/requires_hosted.h:
-
-/usr/include/features.h:
-
 /usr/include/c++/13/backward/binders.h:
 
 /usr/include/c++/13/bits/stringfwd.h:
 
 /usr/include/pthread.h:
-
-/usr/include/x86_64-linux-gnu/asm/types.h:
 
 /usr/include/c++/13/bits/nested_exception.h:
 
@@ -446,16 +480,6 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/cwchar:
 
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
-
-/usr/include/x86_64-linux-gnu/bits/ss_flags.h:
-
-/usr/include/c++/13/streambuf:
-
-/usr/include/c++/13/bits/exception.h:
-
 /usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
 
 /usr/include/asm-generic/types.h:
@@ -463,6 +487,8 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 /usr/include/asm-generic/errno-base.h:
 
 /usr/include/c++/13/bits/hash_bytes.h:
+
+/usr/include/c++/13/queue:
 
 /usr/include/x86_64-linux-gnu/bits/time64.h:
 
@@ -486,9 +512,19 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/ext/string_conversions.h:
 
-/usr/include/x86_64-linux-gnu/asm/posix_types.h:
-
 /usr/include/c++/13/ios:
+
+/usr/include/x86_64-linux-gnu/bits/environments.h:
+
+/usr/include/c++/13/bits/invoke.h:
+
+/usr/include/x86_64-linux-gnu/bits/endianness.h:
+
+/usr/include/c++/13/bits/basic_string.h:
+
+/usr/include/asm-generic/posix_types.h:
+
+/usr/include/stdc-predef.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h:
 
@@ -502,19 +538,11 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/linux/stddef.h:
 
-/usr/include/x86_64-linux-gnu/bits/sigaction.h:
+/usr/include/c++/13/bits/stl_heap.h:
 
-/usr/include/c++/13/bits/stl_iterator_base_types.h:
+/usr/include/c++/13/ext/alloc_traits.h:
 
-/usr/include/asm-generic/int-ll64.h:
-
-/usr/include/c++/13/bits/alloc_traits.h:
-
-/usr/include/c++/13/bits/concept_check.h:
-
-/usr/include/linux/posix_types.h:
-
-/usr/include/c++/13/bits/localefwd.h:
+/usr/include/c++/13/new:
 
 /usr/include/c++/13/bits/exception_defines.h:
 
@@ -526,6 +554,34 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/bits/cxxabi_forced.h:
 
+/usr/include/x86_64-linux-gnu/bits/sigaction.h:
+
+/usr/include/c++/13/bits/stl_iterator_base_types.h:
+
+/usr/include/asm-generic/int-ll64.h:
+
+/usr/include/c++/13/bits/alloc_traits.h:
+
+/usr/include/c++/13/bits/concept_check.h:
+
+/usr/include/c++/13/bits/localefwd.h:
+
+/usr/include/linux/posix_types.h:
+
+/usr/include/x86_64-linux-gnu/gnu/stubs.h:
+
+/usr/include/x86_64-linux-gnu/bits/endian.h:
+
+main.cpp:
+
+/usr/include/c++/13/bits/deque.tcc:
+
+/usr/include/c++/13/ext/type_traits.h:
+
+/usr/include/x86_64-linux-gnu/bits/sigstksz.h:
+
+/usr/include/c++/13/iostream:
+
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
 /usr/include/c++/13/bits/functexcept.h:
@@ -534,21 +590,39 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/string:
 
-/usr/include/x86_64-linux-gnu/bits/endianness.h:
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
-/usr/include/c++/13/bits/basic_string.h:
+/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
-/usr/include/asm-generic/posix_types.h:
+/usr/include/x86_64-linux-gnu/bits/ss_flags.h:
 
-/usr/include/stdc-predef.h:
+/usr/include/c++/13/streambuf:
 
-/usr/include/x86_64-linux-gnu/bits/environments.h:
+/usr/include/c++/13/bits/exception.h:
 
-/usr/include/c++/13/bits/invoke.h:
+/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
+
+/usr/include/c++/13/bits/stl_queue.h:
+
+/usr/include/c++/13/bits/stl_uninitialized.h:
+
+/usr/include/c++/13/bits/stl_vector.h:
+
+/usr/include/c++/13/bits/std_abs.h:
+
+/usr/include/c++/13/bits/postypes.h:
+
+/usr/include/c++/13/bits/uses_allocator.h:
 
 /usr/include/c++/13/bits/stl_function.h:
 
 /usr/include/c++/13/bits/utility.h:
+
+/usr/include/c++/13/deque:
+
+/usr/include/c++/13/bits/vector.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
 
@@ -590,12 +664,6 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/ext/numeric_traits.h:
 
-/usr/include/c++/13/ext/type_traits.h:
-
-/usr/include/x86_64-linux-gnu/bits/sigstksz.h:
-
-/usr/include/c++/13/iostream:
-
 /usr/include/c++/13/initializer_list:
 
 /usr/include/linux/close_range.h:
@@ -606,9 +674,13 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/features-time64.h:
 
-/usr/include/c++/13/ext/alloc_traits.h:
+/usr/include/x86_64-linux-gnu/bits/siginfo-arch.h:
 
-/usr/include/c++/13/new:
+/usr/include/x86_64-linux-gnu/bits/confname.h:
+
+/usr/include/c++/13/bits/streambuf_iterator.h:
+
+/usr/include/c++/13/ostream:
 
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
@@ -624,7 +696,7 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/c++/13/typeinfo:
 
-/usr/include/x86_64-linux-gnu/asm/ptrace-abi.h:
+/usr/include/c++/13/vector:
 
 /usr/include/c++/13/bits/streambuf.tcc:
 
@@ -634,7 +706,11 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 
 /usr/include/linux/errno.h:
 
-/usr/include/linux/types.h:
+/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
+
+/usr/include/x86_64-linux-gnu/asm/bitsperlong.h:
+
+/usr/include/locale.h:
 
 /usr/include/sched.h:
 
@@ -647,12 +723,6 @@ CMakeFiles/vmtrace.dir/main.cpp.o: main.cpp \
 /usr/include/stdlib.h:
 
 /usr/include/string.h:
-
-/usr/include/x86_64-linux-gnu/gnu/stubs.h:
-
-main.cpp:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
@@ -667,37 +737,3 @@ main.cpp:
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
 /usr/include/unistd.h:
-
-/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
-
-/usr/include/x86_64-linux-gnu/asm/ptrace.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
-
-/usr/include/locale.h:
-
-/usr/include/x86_64-linux-gnu/asm/bitsperlong.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
-
-/usr/include/x86_64-linux-gnu/asm/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/x86_64-linux-gnu/asm/processor-flags.h:
-
-/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
-
-/usr/include/x86_64-linux-gnu/bits/siginfo-consts-arch.h:
-
-/usr/include/x86_64-linux-gnu/bits/byteswap.h:
-
-/usr/include/x86_64-linux-gnu/bits/siginfo-arch.h:
-
-/usr/include/c++/13/bits/streambuf_iterator.h:
-
-/usr/include/c++/13/ostream:
-
-/usr/include/x86_64-linux-gnu/bits/confname.h:
