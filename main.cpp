@@ -255,7 +255,11 @@ int main(int argc, char* argv[]) {
             if (who == -1 || errno) break;
         }
         std::cout << "From Parent" << std::endl;
+
+        double percentFaults = (double)faultCount/memref * 100;
+        printf("Page Allocation: %d, RefCount %d, Page Faults: %d (%.4f%)\n", np, memref, faultCount, percentFaults);
     }
+    
     return 0;
 }
 
