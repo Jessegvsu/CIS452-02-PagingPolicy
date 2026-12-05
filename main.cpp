@@ -11,6 +11,47 @@
 #include <vector>
 #include <queue>
 using namespace std;
+class lruPolicy {
+    
+    public:
+
+    vector<unsigned long long> lruVec;
+    void hitUpdate(unsigned long long page_num) {
+        for (int i = 0; i < lruVec.size(); i++) {
+            if (lruVec[i] == page_num) {
+                lruVec.erase(lruVec.begin() + i);
+                lruVec.push_back(page_num);
+                break;
+            }
+        }
+    }
+    void handler(vector<unsigned long long>& table, unsigned long long page_num, int np, int mode) {
+        
+        switch (mode) {
+            case 0:// add
+                lruVec.push_back(page_num);
+                for (int i = 0; i < np; i++) {
+                    if (table[i] == 0) {
+                        table[i] = page_num;
+                        break;
+                    }
+                }
+                break;
+            case 1: //kick  
+                
+
+                for (int i = 0; i < np; i++) {
+                    if (table[i] == lruVec.front()) {
+                        table[i] = page_num;
+                        break;
+                    }
+                }
+                lruVec.erase(lruVec.begin());
+                lruVec.push_back(page_num);
+                break;  
+            }
+    }
+};
 class fifoPolicy {
     
     public:
@@ -46,6 +87,7 @@ class fifoPolicy {
 
 class pageTable {
     fifoPolicy fifo;
+    lruPolicy lru;
 
     public:
     
@@ -59,19 +101,22 @@ class pageTable {
         //checks if exists or not in table,
         for (int i = 0; i < np; i++) {
             if (table[i] == page_num) {
-                printf("Hit with page num %llx\n", page_num);
+                if (pp == 1) {
+                    lru.hitUpdate(page_num);
+                }
+                //printf("Hit with page num %llx\n", page_num);
                 return 1;
             }
             else if (table[i] == 0) {
                 
                 faultHandler(page_num, np, pp, 0);
-                printf("Page Fault, table NOT full, adding to table\n");
+                //printf("Page Fault, table NOT full, adding to table\n");
                 return 0;
             }
         }
         
         faultHandler(page_num, np, pp, 1);
-        printf("Page Fault, table full, kicking page from table\n");
+        //printf("Page Fault, table full, kicking page from table\n");
         return 0;
     }
 
@@ -83,7 +128,7 @@ class pageTable {
                 fifo.handler(table, page_num, np, mode);
                 break;
             case 1: //lru
-                //call class
+                lru.handler(table, page_num, np, mode);
                 break;
             case 2: //clock
                 //call class
@@ -161,7 +206,9 @@ int main(int argc, char* argv[]) {
         perror("After first wait in parent");
         ptrace((__ptrace_request) PTRACE_SETOPTIONS, ch_pid, nullptr, PTRACE_O_TRACESYSGOOD);
         perror("After PTRACE_SETOPTIONS");
-        
+        int memref = 1;
+        int faultCount = 0;
+        unsigned long long prev_page = 0;
         while(true) {
             
             
@@ -171,13 +218,37 @@ int main(int argc, char* argv[]) {
                     perror("After GETREGS");
                 break;
             }
-		    printf("RIP = %llx\n", regs.rip);
+		    //printf("RIP = %llx\n", regs.rip);
             page_num = regs.rip / page_size;
-            printf("page_num = %llx\n", page_num);
-            pageTable.checkTable(page_num, np, pp);
+            //printf("page_num = %llx\n", page_num);
+            if (pageTable.checkTable(page_num, np, pp) == 0) {
+                faultCount++;
+            }
+            if (v == 1) {
+                printf("[%d/%d]", memref, faultCount);
+                if (q == 0) {
+                        printf(" At :%llx", regs.rip);
+                    }
+                if (page_num != prev_page) {
+                    printf("  Page: %llx", page_num);
+                }
+                printf("\n");
+                
+            } else {
+                if (page_num != prev_page) {
+                    printf("[%d/%d]", memref, faultCount);
+                    if (q == 0) {
+                        printf(" At :%llx", regs.rip);
+                    }
+                    printf("  Page: %llx", page_num);
+                    printf("\n");
+                }
+            }
+            
+            prev_page = page_num;
             // Continue tracing to the next system call of the child process
             ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
-
+            memref++;
             pid_t who = wait(nullptr);
             if (errno)
                 perror("After parent wait in loop");
